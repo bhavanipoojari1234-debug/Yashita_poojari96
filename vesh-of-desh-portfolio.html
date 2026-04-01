@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Vesh of Desh — by Yashita Poojari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #0e0b07;
+      --cream: #f5efe3;
+      --gold: #c8a96e;
+      --gold-light: #e8d09a;
+      --rust: #b84c2a;
+      --warm-gray: #8c8070;
+      --text: #f5efe3;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* CUSTOM CURSOR */
+    .cursor {
+      width: 12px; height: 12px;
+      background: var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transition: transform 0.15s ease;
+      transform: translate(-50%, -50%);
+    }
+    .cursor-ring {
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transition: transform 0.4s ease, opacity 0.3s;
+      transform: translate(-50%, -50%);
+      opacity: 0.5;
+    }
+
+    /* NOISE OVERLAY */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9997; opacity: 0.4;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 4rem;
+      background: linear-gradient(to bottom, rgba(14,11,7,0.95), transparent);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--cream); opacity: 0.7;
+      font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase;
+      font-weight: 500; transition: opacity 0.3s, color 0.3s;
+    }
+    .nav-links a:hover { opacity: 1; color: var(--gold); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; grid-template-columns: 1fr 1fr;
+      position: relative; overflow: hidden;
+    }
+    .hero-left {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 10rem 4rem 6rem 5rem;
+      position: relative; z-index: 2;
+    }
+    .hero-eyebrow {
+      font-size: 0.72rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem; font-weight: 500;
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 2rem; height: 1px; background: var(--gold);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3.5rem, 6vw, 6rem);
+      line-height: 1.0; font-weight: 900;
+      color: var(--cream);
+      margin-bottom: 1.8rem;
+    }
+    .hero-title span {
+      font-style: italic; color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1rem; line-height: 1.75;
+      color: var(--warm-gray); max-width: 400px;
+      margin-bottom: 3rem; font-weight: 300;
+    }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 1rem;
+      background: var(--gold); color: var(--bg);
+      padding: 1rem 2.2rem; text-decoration: none;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      transition: background 0.3s, transform 0.3s;
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    .hero-cta:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    .hero-right {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .hero-visual {
+      width: 100%; height: 100%;
+      background: linear-gradient(135deg, #1a1208 0%, #2a1f0e 50%, #0e0b07 100%);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    /* Big decorative T-shirt SVG */
+    .tshirt-bg {
+      position: absolute; width: 80%; opacity: 0.08;
+      animation: floatShirt 6s ease-in-out infinite;
+    }
+    @keyframes floatShirt {
+      0%,100% { transform: translateY(0) rotate(-3deg); }
+      50%      { transform: translateY(-18px) rotate(3deg); }
+    }
+    .hero-badge {
+      position: relative; z-index: 2;
+      width: 220px; height: 220px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; gap: 0.4rem;
+      animation: rotateBadge 20s linear infinite;
+    }
+    .hero-badge-inner {
+      position: absolute;
+      width: 180px; height: 180px;
+      border: 1px solid rgba(200,169,110,0.3);
+      border-radius: 50%;
+    }
+    .badge-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.6rem; letter-spacing: 0.12em;
+      color: var(--gold); line-height: 1;
+    }
+    .badge-since {
+      font-size: 0.65rem; letter-spacing: 0.25em;
+      color: var(--warm-gray); text-transform: uppercase;
+    }
+    @keyframes rotateBadge {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .hero-badge-inner-text {
+      position: absolute; display: flex; flex-direction: column;
+      align-items: center; gap: 0.3rem;
+      animation: rotateBadgeReverse 20s linear infinite;
+    }
+    @keyframes rotateBadgeReverse {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(-360deg); }
+    }
+    .diagonal-line {
+      position: absolute; bottom: 0; left: 50%; width: 1px;
+      height: 80px; background: linear-gradient(to bottom, var(--gold), transparent);
+      transform: translateX(-50%);
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      padding: 8rem 5rem;
+      display: grid; grid-template-columns: 1fr 1.4fr;
+      gap: 5rem; align-items: center;
+      position: relative;
+    }
+    #about::before {
+      content: 'VESH';
+      position: absolute; right: 3rem; top: 4rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 14rem; color: rgba(200,169,110,0.04);
+      line-height: 1; pointer-events: none;
+    }
+    .about-photo-wrap {
+      position: relative;
+    }
+    .about-photo-frame {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(145deg, #1e1508, #2e2010);
+      border: 1px solid rgba(200,169,110,0.2);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+    }
+    .about-photo-frame::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 10px,
+        rgba(200,169,110,0.03) 10px,
+        rgba(200,169,110,0.03) 11px
+      );
+    }
+    .owner-icon {
+      font-size: 8rem; opacity: 0.4;
+    }
+    .about-label {
+      position: absolute; bottom: -1px; left: -1px; right: -1px;
+      background: var(--gold); padding: 1rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .about-label span:first-child {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; font-style: italic; color: var(--bg);
+    }
+    .about-label span:last-child {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--bg); opacity: 0.7;
+    }
+    .about-corner {
+      position: absolute; top: 1.5rem; right: -1.5rem;
+      background: var(--rust); color: white;
+      padding: 0.7rem 1.2rem; font-size: 0.7rem;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      writing-mode: vertical-lr; transform: rotate(180deg);
+    }
+
+    .about-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.5rem);
+      font-weight: 700; line-height: 1.15;
+      color: var(--cream); margin-bottom: 1.5rem;
+    }
+    .about-content h2 em { font-style: italic; color: var(--gold); }
+    .about-content p {
+      font-size: 0.95rem; line-height: 1.85; color: var(--warm-gray);
+      font-weight: 300; margin-bottom: 1.2rem;
+    }
+    .stats-row {
+      display: flex; gap: 3rem; margin-top: 3rem; padding-top: 2.5rem;
+      border-top: 1px solid rgba(200,169,110,0.15);
+    }
+    .stat-item { display: flex; flex-direction: column; gap: 0.3rem; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--warm-gray);
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 8rem 5rem;
+      background: #080604;
+      position: relative; overflow: hidden;
+    }
+    #services::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(200,169,110,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .section-header {
+      display: flex; align-items: flex-end; gap: 2rem;
+      margin-bottom: 5rem;
+    }
+    .section-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 5rem; color: rgba(200,169,110,0.15);
+      line-height: 1;
+    }
+    .section-title-block {}
+    .section-eyebrow {
+      font-size: 0.7rem; letter-spacing: 0.35em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.6rem;
+    }
+    .section-eyebrow::before { content: '—'; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3vw, 3rem);
+      color: var(--cream); line-height: 1.1;
+    }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px;
+      background: rgba(200,169,110,0.1);
+    }
+    .service-card {
+      background: var(--bg);
+      padding: 3rem 2.5rem;
+      position: relative; overflow: hidden;
+      transition: background 0.4s;
+    }
+    .service-card:hover { background: #131009; }
+    .service-card::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 2px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+    .service-icon {
+      font-size: 2.8rem; margin-bottom: 1.5rem; display: block;
+    }
+    .service-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-weight: 700;
+      color: var(--cream); margin-bottom: 1rem;
+    }
+    .service-desc {
+      font-size: 0.88rem; line-height: 1.75;
+      color: var(--warm-gray); font-weight: 300;
+    }
+    .service-num {
+      position: absolute; top: 2rem; right: 2rem;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem; color: rgba(200,169,110,0.06);
+    }
+
+    /* ── PROCESS ── */
+    #process {
+      padding: 8rem 5rem;
+      display: grid; grid-template-columns: 1fr 2fr;
+      gap: 5rem; align-items: start;
+    }
+    .process-steps { display: flex; flex-direction: column; gap: 0; }
+    .process-step {
+      display: grid; grid-template-columns: 60px 1fr;
+      gap: 1.5rem; padding: 2rem 0;
+      border-bottom: 1px solid rgba(200,169,110,0.1);
+      position: relative; transition: padding-left 0.3s;
+    }
+    .process-step:hover { padding-left: 0.5rem; }
+    .step-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3rem; color: rgba(200,169,110,0.25);
+      line-height: 1;
+    }
+    .process-step:hover .step-num { color: var(--gold); }
+    .step-content h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem; color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+    .step-content p {
+      font-size: 0.85rem; line-height: 1.7;
+      color: var(--warm-gray); font-weight: 300;
+    }
+
+    /* ── GALLERY ── */
+    #gallery {
+      padding: 8rem 5rem;
+      background: #080604;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1rem;
+      margin-top: 4rem;
+    }
+    .gallery-item {
+      position: relative; overflow: hidden;
+      background: #131009;
+      border: 1px solid rgba(200,169,110,0.08);
+      cursor: pointer;
+    }
+    .gallery-item:first-child {
+      grid-column: span 2; grid-row: span 2;
+    }
+    .gallery-item-inner {
+      aspect-ratio: 1;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      transition: transform 0.5s ease;
+    }
+    .gallery-item:first-child .gallery-item-inner { aspect-ratio: 1; }
+    .gallery-item:hover .gallery-item-inner { transform: scale(1.05); }
+    .gallery-placeholder {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 1rem; padding: 2rem;
+    }
+    .gallery-placeholder-icon { font-size: 3rem; opacity: 0.3; }
+    .gallery-placeholder-text {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--warm-gray);
+      text-align: center;
+    }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(14,11,7,0.9) 0%, transparent 50%);
+      opacity: 0; transition: opacity 0.4s;
+      display: flex; align-items: flex-end; padding: 1.5rem;
+    }
+    .gallery-item:hover .gallery-overlay { opacity: 1; }
+    .gallery-tag {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--gold);
+      border: 1px solid var(--gold); padding: 0.3rem 0.7rem;
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      padding: 8rem 5rem;
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .testimonials-track {
+      display: flex; gap: 2rem;
+      margin-top: 4rem; overflow-x: auto;
+      padding-bottom: 1rem;
+      scrollbar-width: none;
+    }
+    .testimonials-track::-webkit-scrollbar { display: none; }
+    .testimonial-card {
+      min-width: 320px; padding: 2.5rem;
+      border: 1px solid rgba(200,169,110,0.12);
+      background: #0a0805;
+      text-align: left; position: relative;
+      flex-shrink: 0;
+      transition: border-color 0.3s;
+    }
+    .testimonial-card:hover { border-color: rgba(200,169,110,0.4); }
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem; color: var(--gold);
+      line-height: 0.5; margin-bottom: 1.5rem; display: block;
+      opacity: 0.4;
+    }
+    .testimonial-text {
+      font-size: 0.9rem; line-height: 1.8;
+      color: var(--cream); font-style: italic;
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 2rem;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 1rem;
+    }
+    .author-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%; background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem; flex-shrink: 0;
+    }
+    .author-name {
+      font-size: 0.85rem; font-weight: 500; color: var(--cream);
+    }
+    .author-role {
+      font-size: 0.72rem; color: var(--warm-gray);
+      letter-spacing: 0.1em; text-transform: uppercase;
+    }
+    .stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 1rem; }
+
+    /* ── CONTACT ── */
+    #contact {
+      padding: 8rem 5rem;
+      background: #080604;
+      display: grid; grid-template-columns: 1.2fr 1fr;
+      gap: 6rem; align-items: center;
+    }
+    .contact-left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      line-height: 1.1; color: var(--cream);
+      margin-bottom: 1.5rem;
+    }
+    .contact-left h2 em { font-style: italic; color: var(--gold); }
+    .contact-left p {
+      font-size: 0.95rem; line-height: 1.8;
+      color: var(--warm-gray); margin-bottom: 3rem; font-weight: 300;
+    }
+    .contact-methods { display: flex; flex-direction: column; gap: 1.2rem; }
+    .contact-method {
+      display: flex; align-items: center; gap: 1.2rem;
+      padding: 1.2rem 1.5rem;
+      border: 1px solid rgba(200,169,110,0.1);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .contact-method:hover {
+      border-color: rgba(200,169,110,0.4); background: rgba(200,169,110,0.03);
+    }
+    .method-icon {
+      width: 42px; height: 42px; background: rgba(200,169,110,0.1);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; flex-shrink: 0;
+    }
+    .method-label {
+      font-size: 0.7rem; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--warm-gray); margin-bottom: 0.2rem;
+    }
+    .method-value { font-size: 0.9rem; color: var(--cream); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.7rem; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      background: transparent;
+      border: 1px solid rgba(200,169,110,0.2);
+      color: var(--cream); padding: 0.9rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.9rem;
+      outline: none; transition: border-color 0.3s;
+      appearance: none;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      border-color: var(--gold);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--bg); }
+    .submit-btn {
+      background: var(--gold); border: none; color: var(--bg);
+      padding: 1.1rem 2.5rem; font-family: 'DM Sans', sans-serif;
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.3s, transform 0.2s;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    }
+    .submit-btn:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 4rem 5rem;
+      border-top: 1px solid rgba(200,169,110,0.1);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-brand {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.8rem; letter-spacing: 0.12em; color: var(--gold);
+    }
+    .footer-copy {
+      font-size: 0.78rem; color: var(--warm-gray);
+      letter-spacing: 0.06em;
+    }
+    .footer-social { display: flex; gap: 1.2rem; }
+    .social-link {
+      width: 38px; height: 38px;
+      border: 1px solid rgba(200,169,110,0.2);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 0.85rem;
+      color: var(--warm-gray); transition: color 0.3s, border-color 0.3s;
+    }
+    .social-link:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .fade-up {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+    .fade-up-delay { transition-delay: 0.15s; }
+    .fade-up-delay-2 { transition-delay: 0.3s; }
+    .fade-up-delay-3 { transition-delay: 0.45s; }
+
+    /* ── MARQUEE ── */
+    .marquee-strip {
+      padding: 1.2rem 0;
+      background: var(--gold);
+      overflow: hidden; white-space: nowrap;
+    }
+    .marquee-content {
+      display: inline-flex; gap: 0;
+      animation: marquee 18s linear infinite;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1rem; letter-spacing: 0.15em;
+      color: var(--bg); padding: 0 2rem;
+    }
+    .marquee-dot {
+      color: var(--rust); padding: 0 0.5rem;
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1.2rem 2rem; }
+      #hero { grid-template-columns: 1fr; }
+      .hero-right { display: none; }
+      .hero-left { padding: 8rem 2rem 4rem; }
+      #about { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      #services { padding: 5rem 2rem; }
+      .services-grid { grid-template-columns: 1fr; gap: 1px; }
+      #process { grid-template-columns: 1fr; padding: 5rem 2rem; }
+      #gallery { padding: 5rem 2rem; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+      .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+      #contact { grid-template-columns: 1fr; padding: 5rem 2rem; gap: 3rem; }
+      footer { flex-direction: column; gap: 1.5rem; padding: 3rem 2rem; text-align: center; }
+      #testimonials { padding: 5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Vesh of Desh</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#gallery">Portfolio</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-left">
+      <div class="hero-eyebrow">Designer &amp; T-Shirt Artisan</div>
+      <h1 class="hero-title">
+        Wear Your<br/>
+        <span>Story.</span>
+      </h1>
+      <p class="hero-sub">
+        Handcrafted designs and custom made garments that speak identity — 
+        from classic cuts to bespoke creations. Every thread tells a tale.
+      </p>
+      <a href="#contact" class="hero-cta">
+        Start Your Design →
+      </a>
+    </div>
+    <div class="hero-right">
+      <div class="hero-visual">
+        <svg class="tshirt-bg" viewBox="0 0 200 160" fill="currentColor" style="color: var(--gold);">
+          <path d="M70 10 L30 40 L50 50 L50 140 L150 140 L150 50 L170 40 L130 10 Q115 25 100 25 Q85 25 70 10Z"/>
+        </svg>
+        <div class="hero-badge">
+          <div class="hero-badge-inner"></div>
+          <div class="hero-badge-inner-text">
+            <div class="badge-brand">Vesh<br/>of Desh</div>
+            <div class="badge-since">Est. Mumbai</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip">
+    <div class="marquee-content">
+      <span class="marquee-item">Custom T-Shirts</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Classic Design</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Bulk Orders</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Logo Printing</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Embroidery</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Bespoke Fashion</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Tie &amp; Dye</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Event Tees</span><span class="marquee-dot">✦</span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item">Custom T-Shirts</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Classic Design</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Bulk Orders</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Logo Printing</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Embroidery</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Bespoke Fashion</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Tie &amp; Dye</span><span class="marquee-dot">✦</span>
+      <span class="marquee-item">Event Tees</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-photo-wrap fade-up">
+      <div class="about-photo-frame">
+        <div class="owner-icon">🎨</div>
+        <div class="about-label">
+          <span>Yashita Poojari</span>
+          <span>Founder &amp; Designer</span>
+        </div>
+      </div>
+      <div class="about-corner">Founder</div>
+    </div>
+    <div class="about-content fade-up fade-up-delay">
+      <h2>Passion Stitched Into<br/><em>Every Piece</em></h2>
+      <p>
+        Hi, I'm <strong style="color: var(--cream);">Yashita Poojari</strong> — the creative force behind 
+        Vesh of Desh. What started as a passion for wearable art has grown into a full-service 
+        design studio where every garment is a canvas.
+      </p>
+      <p>
+        From clean, classic silhouettes to wild, one-of-a-kind custom pieces — I work closely 
+        with clients to bring their vision to life. Whether it's a single statement tee or 
+        a bulk order for your entire crew, I pour the same love into every single piece.
+      </p>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num">500+</span>
+          <span class="stat-label">Happy Clients</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">1K+</span>
+          <span class="stat-label">Pieces Made</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">8+</span>
+          <span class="stat-label">Design Styles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">What I Offer</div>
+        <h2 class="section-title">Our Services</h2>
+      </div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <span class="service-icon">👕</span>
+        <div class="service-num">01</div>
+        <h3 class="service-title">Classic T-Shirts</h3>
+        <p class="service-desc">Timeless, well-fitted tees in premium cotton. Available in a wide range of colours and sizes — perfect for everyday wear or brand uniforms.</p>
+      </div>
+      <div class="service-card fade-up fade-up-delay">
+        <span class="service-icon">✏️</span>
+        <div class="service-num">02</div>
+        <h3 class="service-title">Custom Made Design</h3>
+        <p class="service-desc">Bring your idea, artwork, or brand to life. I collaborate with you from sketch to final product — 100% unique, 100% yours.</p>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2">
+        <span class="service-icon">🪡</span>
+        <div class="service-num">03</div>
+        <h3 class="service-title">Embroidery & Patches</h3>
+        <p class="service-desc">Premium thread embroidery and iron-on patches for logos, monograms, and artistic detailing that adds texture and depth.</p>
+      </div>
+      <div class="service-card fade-up">
+        <span class="service-icon">🎨</span>
+        <div class="service-num">04</div>
+        <h3 class="service-title">Tie & Dye / Hand Paint</h3>
+        <p class="service-desc">Truly one-of-a-kind pieces. Each tie-dye or hand-painted tee is an original artwork — no two are ever the same.</p>
+      </div>
+      <div class="service-card fade-up fade-up-delay">
+        <span class="service-icon">📦</span>
+        <div class="service-num">05</div>
+        <h3 class="service-title">Bulk & Event Orders</h3>
+        <p class="service-desc">Corporate events, college fests, sports teams, family reunions — bulk orders handled with the same precision as individual pieces.</p>
+      </div>
+      <div class="service-card fade-up fade-up-delay-2">
+        <span class="service-icon">👗</span>
+        <div class="service-num">06</div>
+        <h3 class="service-title">Apparel Consultation</h3>
+        <p class="service-desc">Not sure where to start? Book a styling session to decide fabric, fit, print technique, and design direction for your project.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div>
+      <div class="section-header" style="flex-direction: column; align-items: flex-start; gap: 0.5rem;">
+        <div class="section-num">03</div>
+        <div class="section-eyebrow">How It Works</div>
+        <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 3rem); color: var(--cream);">
+          The Creation<br/>Process
+        </h2>
+      </div>
+      <p style="font-size: 0.88rem; line-height: 1.8; color: var(--warm-gray); margin-top: 1.5rem; font-weight: 300;">
+        From concept to closet — a seamless journey that puts your vision at the centre of every decision.
+      </p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step fade-up">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h4>Consultation & Brief</h4>
+          <p>We discuss your vision, needs, quantity, occasion, and budget to craft the perfect brief.</p>
+        </div>
+      </div>
+      <div class="process-step fade-up fade-up-delay">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h4>Design Concept</h4>
+          <p>I create detailed design mockups for your approval — revisions are welcome until it's perfect.</p>
+        </div>
+      </div>
+      <div class="process-step fade-up fade-up-delay-2">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h4>Material Selection</h4>
+          <p>Choose from premium fabrics, colours, and print techniques tailored to your specific needs.</p>
+        </div>
+      </div>
+      <div class="process-step fade-up">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <h4>Production</h4>
+          <p>Every piece is carefully crafted with attention to detail, quality checks at each stage.</p>
+        </div>
+      </div>
+      <div class="process-step fade-up fade-up-delay">
+        <div class="step-num">05</div>
+        <div class="step-content">
+          <h4>Delivery & Styling Tips</h4>
+          <p>Packed beautifully and delivered with care — plus tips on how to style and care for your new pieces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title-block">
+        <div class="section-eyebrow">Our Work</div>
+        <h2 class="section-title">Portfolio</h2>
+      </div>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item fade-up">
+        <div class="gallery-item-inner">
+          <div class="gallery-placeholder">
+            <div style="font-size: 6rem;">👕</div>
+            <div class="gallery-placeholder-text">Signature<br/>Custom Tee</div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Custom Design</span>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay">
+        <div class="gallery-item-inner">
+          <div class="gallery-placeholder">
+            <div style="font-size: 3.5rem;">🌀</div>
+            <div class="gallery-placeholder-text">Tie &amp; Dye Collection</div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Tie &amp; Dye</span>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-2">
+        <div class="gallery-item-inner">
+          <div class="gallery-placeholder">
+            <div style="font-size: 3.5rem;">🪡</div>
+            <div class="gallery-placeholder-text">Embroidery Work</div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Embroidery</span>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay">
+        <div class="gallery-item-inner">
+          <div class="gallery-placeholder">
+            <div style="font-size: 3.5rem;">🎨</div>
+            <div class="gallery-placeholder-text">Hand Painted</div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Hand Paint</span>
+          </div>
+        </div>
+      </div>
+      <div class="gallery-item fade-up fade-up-delay-2">
+        <div class="gallery-item-inner">
+          <div class="gallery-placeholder">
+            <div style="font-size: 3.5rem;">📦</div>
+            <div class="gallery-placeholder-text">Bulk Event Order</div>
+          </div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Bulk Order</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="section-header" style="justify-content: center; text-align: center; flex-direction: column; align-items: center;">
+      <div class="section-eyebrow" style="justify-content: center;">Client Love</div>
+      <h2 class="section-title" style="font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3vw, 3rem); color: var(--cream);">What People Say</h2>
+    </div>
+    <div class="testimonials-track">
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Yashita completely nailed the vibe I was going for. The custom tee for our college fest was an absolute hit — everyone kept asking where we got it!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🎓</div>
+          <div>
+            <div class="author-name">Priya M.</div>
+            <div class="author-role">College Event Organiser</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">The tie-dye set I ordered is honestly a work of art. She takes such care with each piece — you can really feel the quality and love in the fabric.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🌸</div>
+          <div>
+            <div class="author-name">Ananya S.</div>
+            <div class="author-role">Fashion Enthusiast</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">Ordered 150 branded tees for our company offsite. Delivered on time, impeccable quality, and the embroidery on our logo was spot on. Will order again!</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">💼</div>
+          <div>
+            <div class="author-name">Rohan D.</div>
+            <div class="author-role">Startup Founder</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <span class="quote-mark">"</span>
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">The hand-painted tee I commissioned for my boyfriend's birthday was absolutely stunning. She went above and beyond to make it special.</p>
+        <div class="testimonial-author">
+          <div class="author-avatar">🎁</div>
+          <div>
+            <div class="author-name">Kritika R.</div>
+            <div class="author-role">Loyal Customer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-left fade-up">
+      <div class="section-eyebrow" style="margin-bottom: 1.5rem;">Get In Touch</div>
+      <h2>Let's Create<br/><em>Something Beautiful</em></h2>
+      <p>Whether you have a clear vision or just a spark of an idea — reach out and let's make it wearable art.</p>
+      <div class="contact-methods">
+        <div class="contact-method">
+          <div class="method-icon">📧</div>
+          <div>
+            <div class="method-label">Email</div>
+            <div class="method-value">yashita@vesh-of-desh.com</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="method-icon">📱</div>
+          <div>
+            <div class="method-label">WhatsApp / Call</div>
+            <div class="method-value">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="method-icon">📍</div>
+          <div>
+            <div class="method-label">Location</div>
+            <div class="method-value">Mumbai, Maharashtra</div>
+          </div>
+        </div>
+        <div class="contact-method">
+          <div class="method-icon">📸</div>
+          <div>
+            <div class="method-label">Instagram</div>
+            <div class="method-value">@vesh.of.desh</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-up fade-up-delay">
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Priya Sharma"/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="you@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Service Needed</label>
+        <select>
+          <option>Custom Design T-Shirt</option>
+          <option>Classic T-Shirt</option>
+          <option>Embroidery / Patches</option>
+          <option>Tie &amp; Dye / Hand Paint</option>
+          <option>Bulk / Event Order</option>
+          <option>Consultation</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tell Me About Your Project</label>
+        <textarea placeholder="Describe your vision, quantity, timeline..."></textarea>
+      </div>
+      <button class="submit-btn">Send Message ✦</button>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Vesh of Desh</div>
+    <div class="footer-copy">© 2025 Vesh of Desh — Yashita Poojari. All rights reserved.</div>
+    <div class="footer-social">
+      <a class="social-link" href="#" title="Instagram">📸</a>
+      <a class="social-link" href="#" title="WhatsApp">💬</a>
+      <a class="social-link" href="#" title="Pinterest">📌</a>
+    </div>
+  </footer>
+
+  <script>
+    // CURSOR
+    const cursor = document.getElementById('cursor');
+    const cursorRing = document.getElementById('cursorRing');
+    document.addEventListener('mousemove', e => {
+      cursor.style.left = e.clientX + 'px';
+      cursor.style.top = e.clientY + 'px';
+      setTimeout(() => {
+        cursorRing.style.left = e.clientX + 'px';
+        cursorRing.style.top = e.clientY + 'px';
+      }, 80);
+    });
+    document.querySelectorAll('a, button, .service-card, .gallery-item').forEach(el => {
+      el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2.5)'; cursorRing.style.opacity = '0'; });
+      el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; cursorRing.style.opacity = '0.5'; });
+    });
+
+    // SCROLL ANIMATIONS
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+  </script>
+</body>
+</html>
